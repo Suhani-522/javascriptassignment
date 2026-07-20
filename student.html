@@ -1,0 +1,173 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Management System</title>
+
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+    background: #f2f2f2;
+}
+
+.container {
+    width: 800px;
+    margin: 30px auto;
+    background: white;
+    padding: 20px;
+}
+
+input {
+    padding: 10px;
+    margin: 5px;
+}
+
+button {
+    padding: 10px;
+    margin: 5px;
+    cursor: pointer;
+}
+
+table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid black;
+}
+
+th {
+    background: #333;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Student Management System</h2>
+
+<input id="roll" placeholder="Roll Number">
+<input id="name" placeholder="Name">
+<input id="branch" placeholder="Branch">
+<input id="year" placeholder="Year">
+<input id="mobile" placeholder="Mobile">
+
+<button onclick="addStudent()">Add Student</button>
+
+<br>
+
+<input id="search" placeholder="Search Student" onkeyup="show()">
+
+<table>
+<tr>
+<th>Roll</th>
+<th>Name</th>
+<th>Branch</th>
+<th>Year</th>
+<th>Mobile</th>
+<th>Action</th>
+</tr>
+
+<tbody id="list"></tbody>
+</table>
+
+</div>
+
+<script>
+
+let students = JSON.parse(localStorage.getItem("students")) || [];
+let edit = -1;
+
+function addStudent() {
+
+    let s = {
+        roll: roll.value,
+        name: name.value,
+        branch: branch.value,
+        year: year.value,
+        mobile: mobile.value
+    };
+
+    if (!s.roll || !s.name || !s.branch || !s.year || !s.mobile) {
+        alert("Fill all fields");
+        return;
+    }
+
+    if (edit == -1)
+        students.push(s);
+    else {
+        students[edit] = s;
+        edit = -1;
+    }
+
+    localStorage.setItem("students", JSON.stringify(students));
+
+    roll.value = name.value = branch.value =
+    year.value = mobile.value = "";
+
+    show();
+}
+
+function show() {
+
+    let searchText = search.value.toLowerCase();
+
+    list.innerHTML = "";
+
+    students.forEach((s, i) => {
+
+        if (s.name.toLowerCase().includes(searchText) ||
+            s.roll.includes(searchText)) {
+
+            list.innerHTML += `
+            <tr>
+                <td>${s.roll}</td>
+                <td>${s.name}</td>
+                <td>${s.branch}</td>
+                <td>${s.year}</td>
+                <td>${s.mobile}</td>
+                <td>
+                    <button onclick="editStudent(${i})">Edit</button>
+                    <button onclick="deleteStudent(${i})">Delete</button>
+                </td>
+            </tr>`;
+        }
+    });
+}
+
+function editStudent(i) {
+
+    let s = students[i];
+
+    roll.value = s.roll;
+    name.value = s.name;
+    branch.value = s.branch;
+    year.value = s.year;
+    mobile.value = s.mobile;
+
+    edit = i;
+}
+
+function deleteStudent(i) {
+
+    students.splice(i, 1);
+
+    localStorage.setItem("students", JSON.stringify(students));
+
+    show();
+}
+
+show();
+
+</script>
+
+</body>
+</html>
+```

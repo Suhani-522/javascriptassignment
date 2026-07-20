@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Digital Stopwatch</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            text-align: center;
+        }
+
+        .container{
+            width: 350px;
+            margin: 100px auto;
+            background-color: white;
+            padding: 20px;
+            border: 1px solid gray;
+            border-radius: 10px;
+        }
+
+        h2{
+            color: blue;
+        }
+
+        #display{
+            font-size: 40px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        button{
+            padding: 10px 20px;
+            margin: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover{
+            background-color: lightblue;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Digital Stopwatch</h2>
+
+    <div id="display">00:00:00</div>
+
+    <button onclick="startWatch()">Start</button>
+    <button onclick="stopWatch()">Stop</button>
+    <button onclick="resetWatch()">Reset</button>
+
+</div>
+
+<script>
+
+let minute = 0;
+let second = 0;
+let millisecond = 0;
+
+let timer = null;
+
+function startWatch(){
+
+    if(timer != null){
+        clearInterval(timer);
+    }
+
+    timer = setInterval(runWatch,10);
+}
+
+function runWatch(){
+
+    millisecond++;
+
+    if(millisecond == 100){
+        millisecond = 0;
+        second++;
+    }
+
+    if(second == 60){
+        second = 0;
+        minute++;
+    }
+
+    document.getElementById("display").innerHTML =
+        format(minute) + ":" +
+        format(second) + ":" +
+        format(millisecond);
+}
+
+function stopWatch(){
+    clearInterval(timer);
+}
+
+function resetWatch(){
+
+    clearInterval(timer);
+
+    minute = 0;
+    second = 0;
+    millisecond = 0;
+
+    document.getElementById("display").innerHTML = "00:00:00";
+}
+
+function format(time){
+
+    if(time < 10){
+        return "0" + time;
+    }
+    else{
+        return time;
+    }
+}
+
+</script>
+
+</body>
+</html>

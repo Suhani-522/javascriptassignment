@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To-Do List</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f2f2f2;
+        }
+        .box {
+            width: 400px;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        input {
+            padding: 10px;
+            width: 60%;
+        }
+        button {
+            padding: 10px;
+            margin: 5px;
+            cursor: pointer;
+        }
+        li {
+            list-style: none;
+            margin: 10px;
+            padding: 10px;
+            background: #eee;
+        }
+        .done {
+            text-decoration: line-through;
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>To-Do List</h2>
+
+    <input type="text" id="task" placeholder="Enter task">
+    <button onclick="addTask()">Add</button>
+
+    <ul id="list"></ul>
+</div>
+
+<script>
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+function display() {
+    let list = document.getElementById("list");
+    list.innerHTML = "";
+
+    tasks.forEach((task, i) => {
+        list.innerHTML += `
+        <li class="${task.done ? 'done' : ''}">
+            ${task.name}
+            <br>
+            <button onclick="completeTask(${i})">Complete</button>
+            <button onclick="editTask(${i})">Edit</button>
+            <button onclick="deleteTask(${i})">Delete</button>
+        </li>`;
+    });
+
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+}
+
+function addTask() {
+    let input = document.getElementById("task");
+
+    if (input.value.trim() != "") {
+        tasks.push({ name: input.value, done: false });
+        input.value = "";
+        display();
+    }
+}
+
+function deleteTask(i) {
+    tasks.splice(i, 1);
+    display();
+}
+
+function completeTask(i) {
+    tasks[i].done = !tasks[i].done;
+    display();
+}
+
+function editTask(i) {
+    let newTask = prompt("Edit Task:", tasks[i].name);
+
+    if (newTask != null && newTask.trim() != "") {
+        tasks[i].name = newTask;
+        display();
+    }
+}
+
+display();
+</script>
+
+</body>
+</html>
